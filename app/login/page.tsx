@@ -1,18 +1,37 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Mail, Lock, ArrowRight } from "lucide-react";
+import { apiPost } from "../lib/api";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    console.log("Login attempt:", { email, password });
+    setError("");
+    setLoading(true);
+
+    try {
+      const token = await apiPost<string>("/api/auth/login", {
+        username: email,
+        password,
+      });
+      localStorage.setItem("bridgechain_token", token);
+      router.push("/");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed. Check your email and password.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -29,6 +48,12 @@ export default function LoginPage() {
           <p className="mt-2 text-center text-sm text-muted">
             Access your BridgeChain portal
           </p>
+
+          {error && (
+            <div className="mt-6 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div>
@@ -74,37 +99,22 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center gap-2 text-muted">
-                <input type="checkbox" className="rounded border-surface-border" />
-                Remember me
-              </label>
-              <a href="#" className="text-brand-blue transition hover:underline">
-                Forgot password?
-              </a>
-            </div>
-
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-brand-blue py-2.5 text-sm font-medium text-white transition hover:bg-brand-blue-hover hover:scale-[1.02]"
+              disabled={loading}
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-brand-blue py-2.5 text-sm font-medium text-white transition hover:bg-brand-blue-hover hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Sign In <ArrowRight size={16} />
+              {loading ? "Signing in..." : "Sign In"} {!loading && <ArrowRight size={16} />}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-muted">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-brand-blue transition hover:underline">
+            <Link href="/sme/register" className="text-brand-blue transition hover:underline">
               Sign up
             </Link>
           </p>
         </div>
-
-        <p className="mt-6 text-center text-xs text-muted">
-          <Link href="/" className="transition hover:text-foreground">
-            ← Back to home
-          </Link>
-        </p>
       </div>
     </main>
   );
