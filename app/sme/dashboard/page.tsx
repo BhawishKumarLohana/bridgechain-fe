@@ -1,60 +1,104 @@
-import Link from "next/link";
+"use client";
 
-const actions = [
-  {
-    title: "Submit Invoice",
-    description: "Upload a new invoice for financing.",
-    href: "/sme/invoice/new",
-  },
-  {
-    title: "My Invoices",
-    description: "View your submitted invoices and their status.",
-    href: "/sme/invoices",
-  },
-  {
-    title: "Documents",
-    description: "Upload and manage your business documents.",
-    href: "/sme/documents",
-  },
-  {
-    title: "Transactions",
-    description: "View your financing and payment history.",
-    href: "/sme/transactions",
-  },
-];
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Navbar from "../../components/Navbar";
+import { apiGet } from "../../lib/api";
+
+type Invoice = {
+  id: string;
+  amount: string;
+  currency: string;
+  status?: string;
+  dueDate?: string;
+};
 
 export default function SmeDashboard() {
+  const router = useRouter();
+  const [checking, setChecking] = useState(true);
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const token = localStorage.getItem("bridgechain_token");
+    if (!token) {
+      router.push("/login");
+      return;
+    }
+    setChecking(false);
+
+    apiGet<Invoice[]>("/api/v1/user/invoice")
+      .then(setInvoices)
+      .catch((err) => setError(err instanceof Error ? err.message : "Could not load invoices."));
+  }, [router]);
+
+  if (checking) {
+    return (
+      <main className="flex min-h-screen items-center justify-center">
+        <p className="text-muted">Loading...</p>
+      </main>
+    );
+  }
+
   return (
-    <main className="min-h-screen bg-[#102b50] px-6 py-12 text-white">
-      <div className="mx-auto max-w-5xl">
-        <p className="text-sm text-blue-200">BridgeChain</p>
-
-        <h1 className="mt-2 text-3xl font-bold">
-          SME Dashboard
-        </h1>
-
-        <p className="mt-3 text-blue-100">
-          Manage your invoices, documents and financing applications.
-        </p>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {actions.map((action) => (
-            <Link
-              key={action.title}
-              href={action.href}
-              className="rounded-2xl border border-white/20 bg-white/10 p-6 transition hover:bg-white/15"
-            >
-              <h2 className="text-lg font-semibold">
-                {action.title}
-              </h2>
-
-              <p className="mt-2 text-sm text-blue-100">
-                {action.description}
-              </p>
-            </Link>
-          ))}
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-6 py-16">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">SME Dashboard</h1>
+            <p className="mt-1 text-sm text-muted">Manage your invoices and funding.</p>
+          </div>
+          <span className="rounded-full bg-brand-blue/15 px-3 py-1 text-xs font-semibold text-brand-blue">
+            Active Account
+          </span>
         </div>
-      </div>
-    </main>
+
+        {error && (
+          <div className="mt-6 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+            {error}
+          </div>
+        )}
+
+        <div className="mt-10 overflow-hidden rounded-xl border border-surface-border bg-surface">
+          <div className="border-b border-surface-border px-6 py-4">
+            <h2 className="font-semibold text-foreground">Recent Invoices</h2>
+          </div>
+
+          {invoices.length === 0 ? (
+            <p className="px-6 py-10 text-center text-sm text-muted">
+              No invoices yet. Submit one to get started.
+            </p>
+          ) : (
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs uppercase tracking-wide text-muted">
+                <tr>
+                  <th className="px-6 py-3 font-medium">Invoice</th>
+                  <th className="px-6 py-3 font-medium">Amount</th>
+                  <th className="px-6 py-3 font-medium">Status</th>
+                  <th className="px-6 py-3 font-medium">Due Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {invoices.map((inv) => (
+                  <tr key={inv.id} className="border-t border-surface-border transition hover:bg-background/40">
+                    <td className="px-6 py-4 font-mono text-foreground">{inv.id}</td>
+                    <td className="px-6 py-4 font-mono text-foreground">
+                      {inv.currency} {inv.amount}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="rounded-full bg-surface-border px-3 py-1 text-xs text-foreground">
+                        {inv.status ?? "Submitted"}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-muted">{inv.dueDate ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </main>
+    </>
   );
 }

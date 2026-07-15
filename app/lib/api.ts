@@ -18,3 +18,15 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
   }
   return response.text() as unknown as T;
 }
+export async function apiGet<T>(path: string): Promise<T> {
+  const token = localStorage.getItem("bridgechain_token");
+  const response = await fetch(`${API_URL}${path}`, {
+    headers: token ? { Authorization: token } : {},
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(errorText || `Request failed with status ${response.status}`);
+  }
+  return response.json();
+}
