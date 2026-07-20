@@ -1,11 +1,51 @@
 import Link from "next/link";
 
 const columns = [
-  { title: "Solutions", links: ["SME Portal", "Investor Portal", "Validator Portal", "Admin Console"] },
-  { title: "For SMEs", links: ["How to Apply", "Invoice Submission", "Funding Process", "Settlement Tracking"] },
-  { title: "For Investors", links: ["Marketplace Access", "Opportunity Review", "Portfolio Dashboard", "Risk Information"] },
-  { title: "Validators", links: ["Become a Validator", "Verification Process", "Audit Tools", "Contact"] },
-  { title: "Company", links: ["About BridgeChain", "Security", "Contact", "Privacy Policy", "Terms of Use", "Risk Disclosure"] },
+  {
+    title: "Solutions",
+    links: [
+      { label: "SME Portal", href: "/sme/register" },
+      { label: "Investor Portal", href: "/investor/register" },
+      { label: "Validator Portal", href: "/validator/register" },
+      { label: "Admin Console", href: "/login" },
+    ],
+  },
+  {
+    title: "For SMEs",
+    links: [
+      { label: "How to Apply", href: "/sme/register" },
+      { label: "Invoice Submission", href: "/sme/invoice/new" },
+      { label: "Wallet", href: "/sme/wallet" },
+      { label: "Transaction History", href: "/sme/transactions" },
+    ],
+  },
+  {
+    title: "For Investors",
+    links: [
+      { label: "Marketplace Access", href: "/investor/register" },
+      { label: "Opportunity Review", href: "/investor/dashboard" },
+      { label: "Portfolio Dashboard", href: "/investor/dashboard" },
+    ],
+  },
+  {
+    title: "Validators",
+    links: [
+      { label: "Become a Validator", href: "/validator/register" },
+      { label: "Verification Workspace", href: "/validator/dashboard" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About BridgeChain", href: "/about" },
+      { label: "Security", href: "/security" },
+      { label: "Contact", href: "/contact" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Use", href: "/terms" },
+      { label: "Risk Disclosure", href: "/risk-disclosure" },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -24,9 +64,9 @@ export default function Footer() {
             <p className="text-xs font-semibold tracking-widest text-muted">{col.title.toUpperCase()}</p>
             <ul className="mt-3 space-y-2">
               {col.links.map((link) => (
-                <li key={link}>
-                  <Link href="#" className="text-sm text-muted transition hover:text-foreground">
-                    {link}
+                <li key={link.label}>
+                  <Link href={link.href} className="text-sm text-muted transition hover:text-foreground">
+                    {link.label}
                   </Link>
                 </li>
               ))}

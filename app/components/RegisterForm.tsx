@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Lock, User, Building2, Phone, FileText, MapPin, ArrowRight } from "lucide-react";
+import { Mail, Lock, User, Building2, Phone, FileText, MapPin, ArrowRight, Check, X } from "lucide-react";
 import { apiPost } from "../lib/api";
 import FormField from "./FormField";
 
@@ -15,13 +15,22 @@ const initialForm = {
   phone: "", companyName: "", brNumber: "", companyAddress: "",
 };
 
-// Full literal class strings on purpose — Tailwind scans source text directly,
-// so building these dynamically with template strings wouldn't work.
 const accentBar: Record<Role, string> = {
   SME: "before:from-brand-blue before:to-blue-400",
   INVESTOR: "before:from-emerald-400 before:to-teal-300",
   VALIDATOR: "before:from-amber-400 before:to-orange-300",
 };
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function passwordChecks(pw: string) {
+  return {
+    length: pw.length >= 8,
+    upper: /[A-Z]/.test(pw),
+    lower: /[a-z]/.test(pw),
+    number: /[0-9]/.test(pw),
+  };
+}
 
 export default function RegisterForm({
   role, title, subtitle,
@@ -34,13 +43,24 @@ export default function RegisterForm({
   const [form, setForm] = useState(initialForm);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [emailTouched, setEmailTouched] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
 
   function updateField(field: keyof typeof initialForm, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
+  const emailValid = EMAIL_REGEX.test(form.email);
+  const checks = passwordChecks(form.password);
+  const passwordValid = Object.values(checks).every(Boolean);
+  const canSubmit = emailValid && passwordValid;
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!canSubmit) {
+      setError("Please fix the highlighted fields before continuing.");
+      return;
+    }
     setError("");
     setLoading(true);
     try {
@@ -62,9 +82,7 @@ export default function RegisterForm({
           </Link>
         </div>
 
-        <div
-          className={`relative overflow-hidden rounded-2xl border border-surface-border bg-surface p-8 shadow-[0_30px_60px_-20px_rgba(47,111,237,0.4)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r ${accentBar[role]}`}
-        >
+        <div className={`relative overflow-hidden rounded-2xl border border-surface-border bg-surface p-8 shadow-[0_30px_60px_-20px_rgba(47,111,237,0.4)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r ${accentBar[role]}`}>
           <h1 className="text-center text-2xl font-bold text-foreground">{title}</h1>
           <p className="mt-2 text-center text-sm text-muted">{subtitle}</p>
 
@@ -79,8 +97,52 @@ export default function RegisterForm({
               <FormField label="First Name" icon={User} value={form.firstName} onChange={(v) => updateField("firstName", v)} placeholder="John" />
               <FormField label="Last Name" icon={User} value={form.lastName} onChange={(v) => updateField("lastName", v)} placeholder="Doe" />
             </div>
-            <FormField label="Email" icon={Mail} type="email" value={form.email} onChange={(v) => updateField("email", v)} placeholder="you@company.com" />
-            <FormField label="Password" icon={Lock} type="password" value={form.password} onChange={(v) => updateField("password", v)} placeholder="••••••••" />
+
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-foreground">Email</label>
+              <div className="relative">
+                <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onBlur={() => setEmailTouched(true)}
+                  onChange={(e) => updateField("email", e.target.value)}
+                  placeholder="you@company.com"
+                  className={`w-full rounded-md border bg-background py-2.5 pl-10 pr-3 text-sm text-foreground placeholder:text-muted transition focus:outline-none ${
+                    emailTouched && !emailValid ? "border-red-500/50" : "border-surface-border focus:border-brand-blue"
+                  }`}
+                />
+              </div>
+              {emailTouched && !emailValid && (
+                <p className="mt-1 text-xs text-red-400">Enter a valid email address.</p>
+              )}
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-foreground">Password</label>
+              <div className="relative">
+                <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+                <input
+                  type="password"
+                  required
+                  value={form.password}
+                  onFocus={() => setPasswordFocused(true)}
+                  onChange={(e) => updateField("password", e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full rounded-md border border-surface-border bg-background py-2.5 pl-10 pr-3 text-sm text-foreground placeholder:text-muted transition focus:border-brand-blue focus:outline-none"
+                />
+              </div>
+              {(passwordFocused || form.password.length > 0) && (
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  <Requirement met={checks.length} label="8+ characters" />
+                  <Requirement met={checks.upper} label="Uppercase letter" />
+                  <Requirement met={checks.lower} label="Lowercase letter" />
+                  <Requirement met={checks.number} label="A number" />
+                </div>
+              )}
+            </div>
+
             <FormField label="Phone" icon={Phone} value={form.phone} onChange={(v) => updateField("phone", v)} placeholder="+1234567890" />
             <FormField label="Company Name" icon={Building2} value={form.companyName} onChange={(v) => updateField("companyName", v)} placeholder="Acme Ltd." />
             <FormField label="Business Registration Number" icon={FileText} value={form.brNumber} onChange={(v) => updateField("brNumber", v)} placeholder="BR-12345678" />
@@ -97,12 +159,19 @@ export default function RegisterForm({
 
           <p className="mt-6 text-center text-sm text-muted">
             Already have an account?{" "}
-            <Link href="/login" className="text-brand-blue transition hover:underline">
-              Sign in
-            </Link>
+            <Link href="/login" className="text-brand-blue transition hover:underline">Sign in</Link>
           </p>
         </div>
       </div>
     </main>
+  );
+}
+
+function Requirement({ met, label }: { met: boolean; label: string }) {
+  const Icon = met ? Check : X;
+  return (
+    <div className={`flex items-center gap-1.5 text-xs ${met ? "text-emerald-400" : "text-muted"}`}>
+      <Icon size={12} /> {label}
+    </div>
   );
 }

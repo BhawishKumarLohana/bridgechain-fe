@@ -10,7 +10,7 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section className="px-6 py-24">
+    <section id="how-it-works" className="px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <h2 className="text-center text-3xl font-bold text-foreground sm:text-4xl">
           From Approved Invoice to Earlier Liquidity

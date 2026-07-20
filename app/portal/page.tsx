@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import AuthGuard from "../components/AuthGuard";
 import { BookOpen, LineChart, ShieldCheck, Settings } from "lucide-react";
 
 const portals = [
@@ -14,34 +13,12 @@ const portals = [
 ];
 
 export default function PortalChooser() {
-  const router = useRouter();
-  const [checking, setChecking] = useState(true);
-
-  useEffect(() => {
-    const token = localStorage.getItem("bridgechain_token");
-    if (!token) {
-      router.push("/login");
-    } else {
-      setChecking(false);
-    }
-  }, [router]);
-
-  if (checking) {
-    return (
-      <main className="flex min-h-screen items-center justify-center">
-        <p className="text-muted">Loading...</p>
-      </main>
-    );
-  }
-
   return (
-    <>
+    <AuthGuard>
       <Navbar />
       <main className="mx-auto max-w-3xl px-6 py-16 text-center">
         <h1 className="text-2xl font-bold text-foreground">Choose Your Portal</h1>
-        <p className="mt-2 text-sm text-muted">
-          Temporary screen — pick a dashboard to view for now.
-        </p>
+        <p className="mt-2 text-sm text-muted">Temporary screen — pick a dashboard to view for now.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {portals.map(({ label, href, icon: Icon }) => (
             <Link
@@ -55,6 +32,6 @@ export default function PortalChooser() {
           ))}
         </div>
       </main>
-    </>
+    </AuthGuard>
   );
 }
