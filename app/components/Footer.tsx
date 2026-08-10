@@ -1,10 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Mail } from "lucide-react";
 
 const socialLinks = [
   {
+    label: "Email BridgeChain",
+    href: "mailto:bridgechainlimited@gmail.com",
+    external: false,
+    icon: <Mail className="h-5 w-5" aria-hidden="true" />,
+  },
+  {
     label: "BridgeChain on X",
     href: "https://x.com/bridgechainltd",
+    external: true,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -19,6 +27,7 @@ const socialLinks = [
   {
     label: "BridgeChain on LinkedIn",
     href: "https://www.linkedin.com/company/bridgechain-cupp/",
+    external: true,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -50,15 +59,20 @@ export default function Footer() {
             />
           </Link>
 
-          
+          <a
+            href="mailto:bridgechainlimited@gmail.com"
+            className="text-sm text-muted transition hover:text-foreground"
+          >
+          </a>
 
           <div className="flex items-center gap-4">
-            {socialLinks.map(({ label, href, icon }) => (
+            {socialLinks.map(({ label, href, icon, external }) => (
               <a
                 key={href}
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 aria-label={label}
                 className="flex h-10 w-10 items-center justify-center rounded-lg border border-surface-border text-muted transition hover:border-muted hover:text-foreground"
               >
@@ -68,10 +82,12 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="border-t border-surface-border">
           <p className="mx-auto max-w-7xl px-6 py-4 text-center text-sm text-muted">
             &copy; {year} BridgeChain Ltd. All rights reserved.
           </p>
         </div>
+      </div>
     </footer>
   );
 }
