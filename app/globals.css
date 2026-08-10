@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #06060f;
+  --surface: #0f0d1e;
+  --surface-border: rgba(139, 92, 246, 0.22);
+  --foreground: #eeeef8;
+  --muted: #9490b8;
+  --brand-purple: #8b5cf6;
+  --brand-cyan: #06b6d4;
+  --brand-pink: #ec4899;
+  --brand-blue: #6366f1;
+  --brand-blue-hover: #818cf8;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-hover: var(--brand-blue-hover);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* ── Web3 utilities ── */
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--brand-cyan) 0%,
+    var(--brand-purple) 50%,
+    var(--brand-pink) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-subtle {
+  background: linear-gradient(90deg, var(--foreground) 30%, var(--brand-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--brand-cyan), var(--brand-purple));
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
+  transition: box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn-gradient:hover {
+  box-shadow: 0 0 36px rgba(6, 182, 212, 0.45);
+  opacity: 0.92;
+}
+
+.glass-card {
+  background: rgba(15, 13, 30, 0.55);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 92, 246, 0.18);
+}
+
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 32px rgba(139, 92, 246, 0.12);
+}
+
+.web3-grid {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.4) 50%,
+    transparent
+  );
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--brand-cyan); }
+  50% { opacity: 0.6; box-shadow: 0 0 16px var(--brand-purple); }
+}
+
+.pulse-dot {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
