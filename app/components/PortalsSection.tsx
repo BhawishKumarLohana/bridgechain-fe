@@ -4,29 +4,29 @@ import { BookOpen, LineChart, ShieldCheck, Settings, ArrowRight } from "lucide-r
 const portals = [
   {
     tag: "FOR SMES", title: "SME Portal", icon: BookOpen,
-    accent: "text-brand-blue border-brand-blue",
-    glow: "shadow-[0_25px_50px_-20px_rgba(47,111,237,0.45)]",
+    accent: "text-brand-cyan border-brand-cyan/50",
+    glow: "hover:shadow-[0_0_40px_rgba(6,182,212,0.2)]",
     items: ["Business registration & verification", "Invoice submission", "Funding requests", "Digital wallet", "Transaction history", "Settlement tracking", "Document management"],
     cta: "Explore SME Portal", href: "/sme",
   },
   {
     tag: "FOR INVESTORS", title: "Investor Portal", icon: LineChart,
-    accent: "text-emerald-400 border-emerald-400",
-    glow: "shadow-[0_25px_50px_-20px_rgba(52,211,153,0.45)]",
+    accent: "text-brand-purple border-brand-purple/50",
+    glow: "hover:shadow-[0_0_40px_rgba(139,92,246,0.25)]",
     items: ["Private receivables marketplace", "Opportunity review", "Risk information", "Funding allocation", "Portfolio dashboard", "Repayment tracking", "Withdrawal requests"],
     cta: "Explore Investor Portal", href: "/investor",
   },
   {
     tag: "FOR VALIDATORS", title: "Validator Portal", icon: ShieldCheck,
-    accent: "text-slate-300 border-slate-300",
-    glow: "shadow-[0_25px_50px_-20px_rgba(203,213,225,0.35)]",
+    accent: "text-brand-pink border-brand-pink/50",
+    glow: "hover:shadow-[0_0_40px_rgba(236,72,153,0.18)]",
     items: ["Review business documents", "Verify buyers and invoices", "Detect duplicate financing", "Approve or reject submissions", "Record validation evidence", "View audit history"],
     cta: "Explore Validation", href: "/validator",
   },
   {
     tag: "OPERATIONS", title: "Admin & Compliance", icon: Settings,
-    accent: "text-amber-400 border-amber-400",
-    glow: "shadow-[0_25px_50px_-20px_rgba(251,191,36,0.45)]",
+    accent: "text-brand-blue border-brand-blue/50",
+    glow: "hover:shadow-[0_0_40px_rgba(99,102,241,0.2)]",
     items: ["User and role management", "Marketplace monitoring", "Revenue reporting", "Invoice oversight", "Risk alerts & compliance", "Audit logs"],
     cta: "Explore Administration", href: "/admin",
   },
@@ -34,11 +34,16 @@ const portals = [
 
 export default function PortalsSection() {
   return (
-    <section className="px-6 py-24">
+    <section id="for-smes" className="relative px-6 py-24">
+      <div className="section-divider absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl">
-        <h2 className="text-center text-3xl font-bold text-foreground sm:text-4xl">
-          One Ecosystem, Four Portals
+        <h2 className="text-center text-3xl font-bold sm:text-4xl">
+          <span className="gradient-text">One Ecosystem,</span>{" "}
+          <span className="text-foreground">Four Portals</span>
         </h2>
+        <p className="mx-auto mt-4 max-w-xl text-center text-muted">
+          A decentralized marketplace connecting every participant in the receivables financing lifecycle.
+        </p>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {portals.map(({ tag, title, icon: Icon, accent, glow, items, cta, href }) => {
@@ -46,9 +51,9 @@ export default function PortalsSection() {
             return (
               <div
                 key={title}
-                className={`flex flex-col rounded-xl border border-surface-border bg-surface p-6 transition-transform duration-200 hover:-translate-y-1 ${glow}`}
+                className={`glass-card flex flex-col rounded-xl p-6 transition-all duration-200 hover:-translate-y-1 ${glow}`}
               >
-                <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-lg border ${accent} bg-background/40`}>
+                <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-lg border bg-background/40 ${accent}`}>
                   <Icon size={20} />
                 </div>
                 <p className={`mb-1 text-xs font-semibold tracking-widest ${accentText}`}>{tag}</p>
@@ -63,7 +68,7 @@ export default function PortalsSection() {
                   ))}
                 </ul>
 
-                <Link href={href} className={`flex items-center gap-1.5 border-t border-surface-border pt-4 text-sm font-semibold ${accentText}`}>
+                <Link href={href} className={`flex items-center gap-1.5 border-t border-brand-purple/20 pt-4 text-sm font-semibold ${accentText}`}>
                   {cta} <ArrowRight size={15} />
                 </Link>
               </div>

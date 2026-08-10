@@ -36,41 +36,45 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      id="contact"
-      className="mt-auto border-t border-surface-border bg-background"
-    >
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-10 sm:flex-row sm:justify-between">
-        <Link href="/" className="flex items-center">
-          <Image
-            src="/logo.png"
-            alt="BridgeChain"
-            width={566}
-            height={394}
-            className="h-14 w-auto"
-          />
-        </Link>
+    <footer id="contact" className="relative mt-auto">
+      <div className="section-divider" />
+      <div className="bg-background/80 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-10 sm:flex-row sm:justify-between">
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/logo.png"
+              alt="BridgeChain"
+              width={566}
+              height={394}
+              className="h-14 w-auto"
+            />
+          </Link>
 
-        <div className="flex items-center gap-4">
-          {socialLinks.map(({ label, href, icon }) => (
-            <a
-              key={href}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-surface-border text-muted transition hover:border-brand-blue hover:text-foreground"
-            >
-              {icon}
-            </a>
-          ))}
+          <p className="text-sm text-muted">
+            Blockchain-powered receivables financing
+          </p>
+
+          <div className="flex items-center gap-4">
+            {socialLinks.map(({ label, href, icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-purple/30 text-muted transition hover:border-brand-cyan/60 hover:text-brand-cyan hover:shadow-[0_0_16px_rgba(6,182,212,0.25)]"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="border-t border-surface-border">
-        <p className="mx-auto max-w-7xl px-6 py-4 text-center text-sm text-muted">
-          &copy; {year} BridgeChain Ltd. All rights reserved.
-        </p>
+        <div className="border-t border-brand-purple/15">
+          <p className="mx-auto max-w-7xl px-6 py-4 text-center text-sm text-muted">
+            &copy; {year} BridgeChain Ltd. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

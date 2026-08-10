@@ -4,12 +4,14 @@ import ProblemSection from "./components/ProblemSection";
 import ProcessSection from "./components/ProcessSection";
 import PortalsSection from "./components/PortalsSection";
 import Footer from "./components/Footer";
+import Web3Background from "./components/Web3Background";
 
 export default function Home() {
   return (
     <>
+      <Web3Background />
       <Navbar />
-      <main className="flex-1">
+      <main className="relative flex-1">
         <Hero />
         <ProblemSection />
         <ProcessSection />
