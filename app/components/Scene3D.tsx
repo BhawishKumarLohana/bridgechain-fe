@@ -43,6 +43,9 @@ function ParticleNetwork() {
     const pos = pts.geometry.attributes.position.array as Float32Array;
     let lineIndex = 0;
 
+    type Axis = 0 | 1 | 2;
+    const AXIS_KEY: readonly ["x", "y", "z"] = ["x", "y", "z"];
+
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       pos[i * 3] += velocities[i].x;
       pos[i * 3 + 1] += velocities[i].y;
@@ -51,7 +54,9 @@ function ParticleNetwork() {
       for (const axis of [0, 1, 2] as const) {
         const idx = i * 3 + axis;
         const limit = axis === 1 ? 6 : 9;
-        if (Math.abs(pos[idx]) > limit) velocities[i][["x", "y", "z"][axis]] *= -1;
+        if (Math.abs(pos[idx]) > limit) {
+          velocities[i][AXIS_KEY[axis]] *= -1;
+        }
       }
     }
     pts.geometry.attributes.position.needsUpdate = true;
