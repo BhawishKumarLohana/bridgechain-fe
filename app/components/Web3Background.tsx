@@ -25,34 +25,26 @@ export default function Web3Background() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
       {!reducedMotion && (
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 opacity-50">
           <Scene3D />
         </div>
       )}
 
-      {/* Color tint overlay — keeps brand palette on top of 3D scene */}
-      <div className="absolute inset-0 bg-background/40" />
-      <div className="web3-grid absolute inset-0 opacity-30" />
+      <div className="absolute inset-0 bg-background/55" />
+      <div className="web3-grid absolute inset-0 opacity-40" />
 
       <div
-        className="glow-orb -left-32 top-0 h-[520px] w-[520px]"
+        className="glow-orb -left-24 top-10 h-[420px] w-[420px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(107,143,158,0.12) 0%, transparent 70%)",
         }}
       />
       <div
-        className="glow-orb -right-32 top-1/3 h-[480px] w-[480px]"
+        className="glow-orb -right-20 bottom-0 h-[380px] w-[380px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="glow-orb bottom-0 left-1/2 h-[400px] w-[600px] -translate-x-1/2"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(236,72,153,0.08) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(168,159,146,0.08) 0%, transparent 70%)",
         }}
       />
     </div>

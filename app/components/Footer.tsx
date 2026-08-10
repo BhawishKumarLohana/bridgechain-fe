@@ -46,7 +46,7 @@ export default function Footer() {
               alt="BridgeChain"
               width={566}
               height={394}
-              className="h-14 w-auto"
+              className="h-10 w-auto"
             />
           </Link>
 
@@ -62,7 +62,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-purple/30 text-muted transition hover:border-brand-cyan/60 hover:text-brand-cyan hover:shadow-[0_0_16px_rgba(6,182,212,0.25)]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-surface-border text-muted transition hover:border-muted hover:text-foreground"
               >
                 {icon}
               </a>
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-brand-purple/15">
+        <div className="border-t border-surface-border">
           <p className="mx-auto max-w-7xl px-6 py-4 text-center text-sm text-muted">
             &copy; {year} BridgeChain Ltd. All rights reserved.
           </p>

@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #06060f;
-  --surface: #0f0d1e;
-  --surface-border: rgba(139, 92, 246, 0.22);
-  --foreground: #eeeef8;
-  --muted: #9490b8;
-  --brand-purple: #8b5cf6;
-  --brand-cyan: #06b6d4;
-  --brand-pink: #ec4899;
-  --brand-blue: #6366f1;
-  --brand-blue-hover: #818cf8;
+  /* Warm dark — calm, human, one accent */
+  --background: #141311;
+  --surface: #1e1c19;
+  --surface-border: rgba(232, 226, 214, 0.12);
+  --foreground: #f3efe7;
+  --muted: #9c968b;
+  --accent: #6b8f9e;
+  --accent-hover: #7fa3b2;
+  --accent-soft: rgba(107, 143, 158, 0.16);
+  /* Aliases so existing class names stay calm */
+  --brand-blue: var(--accent);
+  --brand-blue-hover: var(--accent-hover);
+  --brand-purple: var(--accent);
+  --brand-cyan: #8aa8b4;
+  --brand-pink: #a89f92;
+  --brand-sky: #8aa8b4;
+  --brand-steel: #a89f92;
 }
 
 @theme inline {
@@ -19,11 +26,15 @@
   --color-surface-border: var(--surface-border);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-hover: var(--brand-blue-hover);
   --color-brand-purple: var(--brand-purple);
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-pink: var(--brand-pink);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-blue-hover: var(--brand-blue-hover);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-steel: var(--brand-steel);
   --font-sans: var(--font-geist-sans);
 }
 
@@ -33,60 +44,62 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-/* ── Web3 utilities ── */
-
 .gradient-text {
-  background: linear-gradient(
-    135deg,
-    var(--brand-cyan) 0%,
-    var(--brand-purple) 50%,
-    var(--brand-pink) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--foreground);
+  background: none;
+  -webkit-text-fill-color: unset;
 }
 
 .gradient-text-subtle {
-  background: linear-gradient(90deg, var(--foreground) 30%, var(--brand-cyan) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--foreground);
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #f7f5f1;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
 }
 
 .btn-gradient {
-  background: linear-gradient(135deg, var(--brand-cyan), var(--brand-purple));
-  box-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
-  transition: box-shadow 0.2s, opacity 0.2s;
+  background: var(--accent);
+  box-shadow: none;
+  transition: background 0.2s ease;
 }
 
 .btn-gradient:hover {
-  box-shadow: 0 0 36px rgba(6, 182, 212, 0.45);
-  opacity: 0.92;
+  background: var(--accent-hover);
+  box-shadow: none;
+  opacity: 1;
 }
 
 .glass-card {
-  background: rgba(15, 13, 30, 0.55);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(139, 92, 246, 0.18);
+  background: rgba(30, 28, 25, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 226, 214, 0.1);
 }
 
 .glass-card:hover {
-  border-color: rgba(139, 92, 246, 0.4);
-  box-shadow: 0 0 32px rgba(139, 92, 246, 0.12);
+  border-color: rgba(232, 226, 214, 0.2);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
 }
 
 .web3-grid {
   background-image:
-    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(rgba(232, 226, 214, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 226, 214, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
 }
 
 .glow-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(90px);
   pointer-events: none;
 }
 
@@ -95,16 +108,7 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(139, 92, 246, 0.4) 50%,
+    rgba(232, 226, 214, 0.18) 50%,
     transparent
   );
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--brand-cyan); }
-  50% { opacity: 0.6; box-shadow: 0 0 16px var(--brand-purple); }
-}
-
-.pulse-dot {
-  animation: pulse-glow 2s ease-in-out infinite;
 }

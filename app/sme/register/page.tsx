@@ -48,11 +48,11 @@ export default function SmeRegisterPage() {
       <div className="w-full max-w-lg">
         <div className="mb-8 flex justify-center">
           <Link href="/">
-            <Image src="/logo.png" alt="BridgeChain" width={566} height={394} priority className="h-16 w-auto" />
+            <Image src="/logo.png" alt="BridgeChain" width={566} height={394} priority className="h-12 w-auto" />
           </Link>
         </div>
 
-        <div className="rounded-xl border border-surface-border bg-surface p-8 shadow-[0_25px_50px_-20px_rgba(47,111,237,0.25)]">
+        <div className="rounded-xl border border-surface-border bg-surface p-8 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.45)]">
           <h1 className="text-center text-2xl font-bold text-foreground">SME Registration</h1>
           <p className="mt-2 text-center text-sm text-muted">
             Register your business to access working capital
@@ -80,7 +80,7 @@ export default function SmeRegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-brand-blue py-2.5 text-sm font-medium text-white transition hover:bg-brand-blue-hover hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary flex w-full items-center justify-center gap-2 rounded-md py-2.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Registering..." : "Register"} {!loading && <ArrowRight size={16} />}
             </button>
@@ -88,7 +88,7 @@ export default function SmeRegisterPage() {
 
           <p className="mt-6 text-center text-sm text-muted">
             Already have an account?{" "}
-            <Link href="/login" className="text-brand-blue transition hover:underline">
+            <Link href="/login" className="text-accent transition hover:underline">
               Sign in
             </Link>
           </p>
@@ -114,7 +114,7 @@ function Field({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full rounded-md border border-surface-border bg-background py-2.5 pl-10 pr-3 text-sm text-foreground placeholder:text-muted transition focus:border-brand-blue focus:outline-none"
+          className="w-full rounded-md border border-surface-border bg-background py-2.5 pl-10 pr-3 text-sm text-foreground placeholder:text-muted transition focus:border-accent focus:outline-none"
         />
       </div>
     </div>

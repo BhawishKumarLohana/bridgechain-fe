@@ -1,38 +1,33 @@
 import Link from "next/link";
-import { ShieldCheck, ArrowRight, Blocks } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
-     
-      <h1 className="mx-auto max-w-4xl text-4xl font-bold leading-tight sm:text-6xl">
-        <span className="gradient-text">Turn Verified Invoices</span>
+    <section className="relative flex min-h-[85vh] flex-col items-center justify-center px-6 text-center">
+      <h1 className="mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+        Turn Verified Invoices
         <br />
-        <span className="text-foreground">Into Working Capital</span>
+        <span className="text-muted">Into Working Capital</span>
       </h1>
 
-      <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
-        BridgeChain tokenizes verified construction receivables on blockchain
-         giving SMEs instant liquidity and investors transparent,
-         traceable financing opportunities.
+      <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        BridgeChain helps construction businesses unlock cash from approved
+        invoices — with clear records for SMEs and investors alike.
       </p>
 
       <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
         <Link
-          href="/request-funding"
-          className="btn-gradient flex items-center gap-2 rounded-lg px-6 py-3 font-medium text-white"
+          href="/sme/register"
+          className="btn-primary rounded-lg px-6 py-3 font-medium"
         >
-          Request Funding 
+          Request Funding
         </Link>
         <Link
-          href="/platform"
-          className="flex items-center gap-2 rounded-lg border border-brand-purple/40 bg-brand-purple/5 px-6 py-3 font-medium text-foreground transition hover:border-brand-cyan/60 hover:bg-brand-cyan/5"
+          href="/login"
+          className="rounded-lg border border-surface-border px-6 py-3 font-medium text-foreground transition hover:border-muted hover:bg-surface"
         >
-          Explore The Platform 
+          Sign In
         </Link>
       </div>
-
-    
     </section>
   );
 }

@@ -93,10 +93,10 @@ function ParticleNetwork() {
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.06}
-          color="#06b6d4"
+          size={0.05}
+          color="#8aa8b4"
           transparent
-          opacity={0.85}
+          opacity={0.7}
           sizeAttenuation
           depthWrite={false}
         />
@@ -111,9 +111,9 @@ function ParticleNetwork() {
           />
         </bufferGeometry>
         <lineBasicMaterial
-          color="#8b5cf6"
+          color="#6b8f9e"
           transparent
-          opacity={0.18}
+          opacity={0.14}
           depthWrite={false}
         />
       </lineSegments>
@@ -127,21 +127,21 @@ function FloatingShapes() {
       <Float speed={1.2} rotationIntensity={0.5} floatIntensity={0.8}>
         <mesh position={[-4, 1.5, -3]} rotation={[0.4, 0.6, 0]}>
           <icosahedronGeometry args={[0.9, 0]} />
-          <meshBasicMaterial color="#8b5cf6" wireframe transparent opacity={0.55} />
+          <meshBasicMaterial color="#6b8f9e" wireframe transparent opacity={0.4} />
         </mesh>
       </Float>
 
       <Float speed={1.8} rotationIntensity={0.7} floatIntensity={1}>
         <mesh position={[4.5, 0.8, -4]} rotation={[0.2, 0.8, 0.3]}>
           <torusGeometry args={[0.7, 0.18, 12, 32]} />
-          <meshBasicMaterial color="#06b6d4" wireframe transparent opacity={0.5} />
+          <meshBasicMaterial color="#8aa8b4" wireframe transparent opacity={0.35} />
         </mesh>
       </Float>
 
       <Float speed={1.5} rotationIntensity={0.4} floatIntensity={0.6}>
         <mesh position={[0, 2.5, -6]} rotation={[0.6, 0.2, 0.5]}>
           <octahedronGeometry args={[0.65]} />
-          <meshBasicMaterial color="#ec4899" wireframe transparent opacity={0.45} />
+          <meshBasicMaterial color="#a89f92" wireframe transparent opacity={0.35} />
         </mesh>
       </Float>
     </>
@@ -169,21 +169,21 @@ function Scene() {
 
   return (
     <>
-      <color attach="background" args={["#06060f"]} />
-      <fog attach="fog" args={["#06060f", 8, 35]} />
+      <color attach="background" args={["#141311"]} />
+      <fog attach="fog" args={["#141311", 8, 35]} />
 
-      <ambientLight intensity={0.25} />
-      <pointLight position={[8, 8, 6]} color="#8b5cf6" intensity={1.2} />
-      <pointLight position={[-8, 4, -6]} color="#06b6d4" intensity={0.8} />
+      <ambientLight intensity={0.3} />
+      <pointLight position={[8, 8, 6]} color="#6b8f9e" intensity={0.7} />
+      <pointLight position={[-8, 4, -6]} color="#a89f92" intensity={0.4} />
 
       <Stars
         radius={60}
         depth={40}
-        count={2000}
-        factor={3}
-        saturation={0.2}
+        count={1200}
+        factor={2.5}
+        saturation={0}
         fade
-        speed={0.3}
+        speed={0.2}
       />
 
       <group ref={gridRef}>
@@ -193,8 +193,8 @@ function Scene() {
           fadeStrength={1.5}
           cellSize={0.55}
           sectionSize={3.3}
-          cellColor="#8b5cf6"
-          sectionColor="#06b6d4"
+          cellColor="#2a2824"
+          sectionColor="#6b8f9e"
           position={[0, -2.5, 0]}
           args={[10, 10]}
         />
