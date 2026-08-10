@@ -7,9 +7,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Solutions", href: "#solutions" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Portals", href: "#for-smes" },
+  { label: "How It Works", href: "#" },
+  { label: "For SMEs", href: "#how-it-works" },
+  { label: "For Investors", href: "#for-investors" },
   { label: "Contact", href: "#contact" },
 ];
 

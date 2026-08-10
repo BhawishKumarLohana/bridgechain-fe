@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { BookOpen, LineChart, ShieldCheck, Settings, ArrowRight } from "lucide-react";
+import { BookOpen, Settings, ArrowRight } from "lucide-react";
 
 const portals = [
   {
+    id: "for-smes",
     tag: "FOR SMES",
     title: "SME Portal",
     icon: BookOpen,
@@ -16,32 +17,7 @@ const portals = [
     href: "/login" as string | null,
   },
   {
-    tag: "FOR INVESTORS",
-    title: "Investor Portal",
-    icon: LineChart,
-    items: [
-      "Private receivables marketplace",
-      "Opportunity review",
-      "Portfolio dashboard",
-      "Repayment tracking",
-    ],
-    cta: "Sign In",
-    href: "/login" as string | null,
-  },
-  {
-    tag: "FOR VALIDATORS",
-    title: "Validator Portal",
-    icon: ShieldCheck,
-    items: [
-      "Review business documents",
-      "Verify buyers and invoices",
-      "Detect duplicate financing",
-      "View audit history",
-    ],
-    cta: "Coming Soon — WIP",
-    href: null,
-  },
-  {
+    id: "for-admin",
     tag: "OPERATIONS",
     title: "Admin & Compliance",
     icon: Settings,
@@ -58,19 +34,23 @@ const portals = [
 
 export default function PortalsSection() {
   return (
-    <section id="for-smes" className="relative px-6 py-24">
+    <section className="relative px-6 py-24">
       <div className="section-divider absolute inset-x-0 top-0" />
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-5xl">
         <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
-          One Ecosystem, Four Portals
+          Portals for Businesses &amp; Operators
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-center text-muted">
-          Role-based access for every participant in the receivables financing lifecycle.
+          SMEs submit and track financing. Operators keep the marketplace secure and compliant.
         </p>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {portals.map(({ tag, title, icon: Icon, items, cta, href }) => (
-            <div key={title} className="glass-card flex flex-col rounded-xl p-6">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          {portals.map(({ id, tag, title, icon: Icon, items, cta, href }) => (
+            <div
+              key={title}
+              id={id}
+              className="glass-card flex scroll-mt-28 flex-col rounded-xl p-6"
+            >
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg border border-surface-border bg-background/50 text-accent">
                 <Icon size={20} />
               </div>

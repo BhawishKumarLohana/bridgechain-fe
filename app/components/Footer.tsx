@@ -50,9 +50,7 @@ export default function Footer() {
             />
           </Link>
 
-          <p className="text-sm text-muted">
-            Blockchain-powered receivables financing
-          </p>
+          
 
           <div className="flex items-center gap-4">
             {socialLinks.map(({ label, href, icon }) => (
@@ -70,12 +68,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-surface-border">
           <p className="mx-auto max-w-7xl px-6 py-4 text-center text-sm text-muted">
             &copy; {year} BridgeChain Ltd. All rights reserved.
           </p>
         </div>
-      </div>
     </footer>
   );
 }

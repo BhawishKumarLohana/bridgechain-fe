@@ -10,7 +10,7 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section id="how-it-works" className="relative px-6 py-24">
+    <section id="how-it-works" className="relative scroll-mt-28 px-6 py-24">
       <div className="section-divider absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-6xl">
         <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
