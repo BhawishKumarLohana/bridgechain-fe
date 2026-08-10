@@ -12,9 +12,9 @@ export default function Hero() {
       </h1>
 
       <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
-        BridgeChain tokenizes verified construction receivables on a consortium
-        blockchain — giving SMEs instant liquidity and investors transparent,
-        traceable financing opportunities.
+        BridgeChain tokenizes verified construction receivables on blockchain
+         giving SMEs instant liquidity and investors transparent,
+         traceable financing opportunities.
       </p>
 
       <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -22,13 +22,13 @@ export default function Hero() {
           href="/request-funding"
           className="btn-gradient flex items-center gap-2 rounded-lg px-6 py-3 font-medium text-white"
         >
-          Request Funding <ArrowRight size={18} />
+          Request Funding 
         </Link>
         <Link
           href="/platform"
           className="flex items-center gap-2 rounded-lg border border-brand-purple/40 bg-brand-purple/5 px-6 py-3 font-medium text-foreground transition hover:border-brand-cyan/60 hover:bg-brand-cyan/5"
         >
-          Explore The Platform <ArrowRight size={18} />
+          Explore The Platform 
         </Link>
       </div>
 
