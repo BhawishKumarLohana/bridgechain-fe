@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 const navItems = [
   { label: "Product", href: "#why-bridgechain" },
   { label: "Tokenization", href: "#tokenization" },
-  { label: "Marketplace", href: "#marketplace" },
+  { label: "Marketplace", href: "/marketplace" },
   { label: "Technology", href: "#technology" },
 ];
 
@@ -38,9 +38,7 @@ export default function Navbar() {
         </Link>
 
         <div className="desktop-navigation">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href}>{item.label}</a>
-          ))}
+          {navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </div>
 
         <div className="desktop-actions">
@@ -62,9 +60,7 @@ export default function Navbar() {
 
       <div id="mobile-navigation" className={`mobile-navigation ${open ? "is-open" : ""}`}>
         <div className="mobile-navigation-inner">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
-          ))}
+          {navItems.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}
           <Link href="/login" onClick={() => setOpen(false)}>Sign in</Link>
           <Link href="/sme/register" className="mint-button" onClick={() => setOpen(false)}>Request funding</Link>
         </div>

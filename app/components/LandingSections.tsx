@@ -67,6 +67,7 @@ export default function LandingSections() {
                 <li>Risk and verification signals</li>
                 <li>Rules-based auto investment</li>
               </ul>
+              <Link href="/marketplace" className="core-product-link">Explore the demo marketplace <span aria-hidden="true">→</span></Link>
             </article>
           </div>
         </div>
