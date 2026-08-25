@@ -22,7 +22,7 @@ export default function SmeInvoiceForm() {
 
   return (
     <form className="invoice-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
-      <div className="form-section-heading"><span>01</span><div><h2>Business</h2><p>Who is requesting funding?</p></div></div>
+      <div className="form-section-heading"><span>01</span><div><h2>Business</h2><p>Who is uploading the invoice?</p></div></div>
       <div className="form-grid">
         <label>Company name<input name="company" defaultValue="Harbour Electrical Works Ltd" required /></label>
         <label>Business registration<input name="registration" defaultValue="76543210" required /></label>

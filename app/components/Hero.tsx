@@ -20,14 +20,14 @@ export default function Hero() {
         <h1>A marketplace for<br />tokenized receivables.</h1>
         <p className="hero-intro">
           BridgeChain turns verified construction invoices into permissioned digital assets
-          that qualified investors can fund.
+          that qualified investors can access.
         </p>
         <p className="hero-note">Blockchain infrastructure. AI-assisted operations. Human decisions.</p>
         <div className="hero-actions">
-          <Link href="/sme/register" className="mint-button">Request funding</Link>
-          <a href="#how-it-works" className="outline-button-light">
-            Explore the marketplace <span aria-hidden="true">↘</span>
-          </a>
+          <Link href="/sme/invoices/new" className="mint-button">Upload invoices</Link>
+          <Link href="/marketplace" className="outline-button-light">
+            Browse marketplace <span aria-hidden="true">↘</span>
+          </Link>
         </div>
       </div>
 

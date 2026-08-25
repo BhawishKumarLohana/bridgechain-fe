@@ -27,9 +27,9 @@ export default async function MarketplaceListingPage({ params }: PageProps) {
   const invoice = getDemoInvoice(id);
   if (!invoice) notFound();
 
-  const sharePrice = invoice.fundingTarget / invoice.totalShares;
-  const availableShares = invoice.totalShares - invoice.fundedShares;
-  const fundedPercent = Math.round((invoice.fundedShares / invoice.totalShares) * 100);
+  const sharePrice = invoice.listingValue / invoice.totalShares;
+  const availableShares = invoice.totalShares - invoice.allocatedShares;
+  const allocatedPercent = Math.round((invoice.allocatedShares / invoice.totalShares) * 100);
 
   return (
     <DemoShell>
@@ -48,7 +48,7 @@ export default async function MarketplaceListingPage({ params }: PageProps) {
           <div className="detail-content">
             <section className="asset-terms-panel">
               <div><span>Invoice value</span><strong>{formatHKD(invoice.faceValue)}</strong></div>
-              <div><span>Funding target</span><strong>{formatHKD(invoice.fundingTarget)}</strong></div>
+              <div><span>Listing value</span><strong>{formatHKD(invoice.listingValue)}</strong></div>
               <div><span>Target return</span><strong>{invoice.targetReturn}% p.a.</strong></div>
               <div><span>Term</span><strong>{invoice.termDays} days</strong></div>
             </section>
@@ -56,10 +56,10 @@ export default async function MarketplaceListingPage({ params }: PageProps) {
             <section className="detail-section">
               <div className="detail-section-heading"><div><p className="demo-kicker">Asset structure</p><h2>{invoice.totalShares.toLocaleString("en-HK")} digital shares</h2></div><span>{invoice.tokenStandard}</span></div>
               <div className="share-visual">
-                <div className="share-ring" style={{ "--funded": `${fundedPercent * 3.6}deg` } as React.CSSProperties}><span><strong>{fundedPercent}%</strong>funded</span></div>
+                <div className="share-ring" style={{ "--allocated": `${allocatedPercent * 3.6}deg` } as React.CSSProperties}><span><strong>{allocatedPercent}%</strong>allocated</span></div>
                 <dl>
                   <div><dt>Price per share</dt><dd>{formatHKD(sharePrice)}</dd></div>
-                  <div><dt>Shares funded</dt><dd>{invoice.fundedShares.toLocaleString("en-HK")}</dd></div>
+                  <div><dt>Shares allocated</dt><dd>{invoice.allocatedShares.toLocaleString("en-HK")}</dd></div>
                   <div><dt>Shares available</dt><dd>{availableShares.toLocaleString("en-HK")}</dd></div>
                   <div><dt>Payment due</dt><dd>{invoice.dueDate}</dd></div>
                 </dl>
@@ -67,7 +67,7 @@ export default async function MarketplaceListingPage({ params }: PageProps) {
             </section>
 
             <section className="detail-section">
-              <div className="detail-section-heading"><div><p className="demo-kicker">Lifecycle</p><h2>Verified and ready to fund</h2></div><Link href="/marketplace/demo">Run demo</Link></div>
+              <div className="detail-section-heading"><div><p className="demo-kicker">Lifecycle</p><h2>Verified and available to investors</h2></div><Link href="/marketplace/demo">Run demo</Link></div>
               <div className="mini-lifecycle">
                 {processStages.slice(0, 5).map((stage, index) => (
                   <div key={stage.title}><span><Check size={13} /></span><small>0{index + 1}</small><strong>{stage.title}</strong></div>
@@ -80,7 +80,7 @@ export default async function MarketplaceListingPage({ params }: PageProps) {
               <ul>
                 <li><Check size={15} /> SME identity and business registration</li>
                 <li><Check size={15} /> Buyer and invoice evidence</li>
-                <li><Check size={15} /> Duplicate financing indicators</li>
+                <li><Check size={15} /> Duplicate listing indicators</li>
                 <li><Check size={15} /> Investor eligibility rules</li>
               </ul>
             </section>

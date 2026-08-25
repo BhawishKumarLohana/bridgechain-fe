@@ -6,13 +6,13 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const navItems = [
-  { label: "Product", href: "#why-bridgechain" },
-  { label: "Tokenization", href: "#tokenization" },
+  { label: "Product", href: "/#why-bridgechain" },
+  { label: "Tokenization", href: "/#tokenization" },
   { label: "Marketplace", href: "/marketplace" },
-  { label: "Technology", href: "#technology" },
+  { label: "Technology", href: "/#technology" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ solid = false }: { solid?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -31,7 +31,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className={`site-header ${scrolled ? "site-header-scrolled" : ""}`}>
+    <header className={`site-header ${solid ? "site-header-solid" : ""} ${solid || scrolled ? "site-header-scrolled" : ""}`}>
       <nav className="site-nav" aria-label="Main navigation">
         <Link href="/" className="brand-mark" aria-label="BridgeChain home">
           <Image src="/logo.png" alt="BridgeChain" width={566} height={394} priority />
@@ -43,7 +43,7 @@ export default function Navbar() {
 
         <div className="desktop-actions">
           <Link href="/login" className="text-link-light">Sign in</Link>
-          <Link href="/sme/register" className="mint-button compact-button">Request funding</Link>
+          <Link href="/sme/invoices/new" className="mint-button compact-button">Upload invoices</Link>
         </div>
 
         <button
@@ -62,7 +62,7 @@ export default function Navbar() {
         <div className="mobile-navigation-inner">
           {navItems.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}
           <Link href="/login" onClick={() => setOpen(false)}>Sign in</Link>
-          <Link href="/sme/register" className="mint-button" onClick={() => setOpen(false)}>Request funding</Link>
+          <Link href="/sme/invoices/new" className="mint-button" onClick={() => setOpen(false)}>Upload invoices</Link>
         </div>
       </div>
     </header>

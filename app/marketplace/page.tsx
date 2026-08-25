@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function MarketplacePage() {
-  const availableShares = demoInvoices.reduce((total, invoice) => total + invoice.totalShares - invoice.fundedShares, 0);
-  const listedValue = demoInvoices.reduce((total, invoice) => total + invoice.fundingTarget, 0);
+  const availableShares = demoInvoices.reduce((total, invoice) => total + invoice.totalShares - invoice.allocatedShares, 0);
+  const listedValue = demoInvoices.reduce((total, invoice) => total + invoice.listingValue, 0);
 
   return (
     <DemoShell>
@@ -30,7 +30,7 @@ export default function MarketplacePage() {
 
         <section className="market-stats" aria-label="Marketplace demo summary">
           <div><strong>{demoInvoices.length}</strong><span>Open listings</span></div>
-          <div><strong>{formatHKD(listedValue)}</strong><span>Funding targets</span></div>
+          <div><strong>{formatHKD(listedValue)}</strong><span>Total listing value</span></div>
           <div><strong>{availableShares.toLocaleString("en-HK")}</strong><span>Shares available</span></div>
         </section>
 
@@ -41,8 +41,8 @@ export default function MarketplacePage() {
           </div>
           <div className="listing-grid">
             {demoInvoices.map((invoice) => {
-              const sharePrice = invoice.fundingTarget / invoice.totalShares;
-              const fundedPercent = Math.round((invoice.fundedShares / invoice.totalShares) * 100);
+              const sharePrice = invoice.listingValue / invoice.totalShares;
+              const allocatedPercent = Math.round((invoice.allocatedShares / invoice.totalShares) * 100);
               return (
                 <article key={invoice.id} className="listing-card">
                   <div className="listing-card-topline"><span>{invoice.reference}</span><span><CheckCircle2 size={14} /> Verified</span></div>
@@ -51,12 +51,12 @@ export default function MarketplacePage() {
                     <div><h3>{invoice.sme}</h3><p>{invoice.sector} · {invoice.location}</p></div>
                   </div>
                   <dl className="listing-terms">
-                    <div><dt>Funding target</dt><dd>{formatHKD(invoice.fundingTarget)}</dd></div>
+                    <div><dt>Listing value</dt><dd>{formatHKD(invoice.listingValue)}</dd></div>
                     <div><dt>Target return</dt><dd>{invoice.targetReturn}% p.a.</dd></div>
                     <div><dt>Term</dt><dd>{invoice.termDays} days</dd></div>
                     <div><dt>Per share</dt><dd>{formatHKD(sharePrice)}</dd></div>
                   </dl>
-                  <div className="funding-progress"><div><span>{fundedPercent}% funded</span><span>{invoice.totalShares - invoice.fundedShares} shares left</span></div><progress value={invoice.fundedShares} max={invoice.totalShares}>{fundedPercent}%</progress></div>
+                  <div className="allocation-progress"><div><span>{allocatedPercent}% allocated</span><span>{invoice.totalShares - invoice.allocatedShares} shares available</span></div><progress value={invoice.allocatedShares} max={invoice.totalShares}>{allocatedPercent}%</progress></div>
                   <Link href={`/marketplace/${invoice.id}`} className="listing-link">View invoice <ArrowRight size={16} /></Link>
                 </article>
               );

@@ -14,13 +14,13 @@ const blockchainCapabilities = [
   {
     number: "03",
     title: "Shared asset record",
-    body: "A consistent history helps prevent the same invoice being financed twice.",
+    body: "A consistent history helps prevent the same invoice being listed more than once.",
   },
 ];
 
 const agents = [
   ["Onboarding", "Collect complete SME information."],
-  ["Credit Analysis", "Review risk and financing evidence."],
+  ["Asset Review", "Review invoice, buyer, and transaction evidence."],
   ["Fraud Investigation", "Investigate suspicious cases."],
   ["Portfolio Monitoring", "Surface emerging portfolio risk."],
 ];
@@ -33,7 +33,7 @@ export default function LandingSections() {
           <div className="section-marker"><span>02</span><span>Core product</span></div>
           <div className="core-product-heading">
             <p className="eyebrow">From invoice to investable asset</p>
-            <h2 className="display-heading dark-heading">Verify. Tokenize. Finance.</h2>
+            <h2 className="display-heading dark-heading">Verify. Tokenize. List.</h2>
           </div>
 
           <div className="product-flow" aria-label="BridgeChain product flow">
@@ -43,7 +43,7 @@ export default function LandingSections() {
             <b aria-hidden="true">→</b>
             <div><span>03</span><strong>Private marketplace</strong></div>
             <b aria-hidden="true">→</b>
-            <div><span>04</span><strong>Funding and settlement</strong></div>
+            <div><span>04</span><strong>Investment and settlement</strong></div>
           </div>
 
           <div className="core-product-grid">
@@ -93,7 +93,7 @@ export default function LandingSections() {
 
           <div className="agent-section-heading">
             <span>AI agents</span>
-            <p>Specialised agents use shared credit, verification, and fraud signals.</p>
+            <p>Specialised agents use shared risk, verification, and fraud signals.</p>
           </div>
           <div className="agent-grid compact-agent-grid">
             {agents.map(([title, body], index) => (
@@ -113,13 +113,13 @@ export default function LandingSections() {
           <div className="audience-grid compact-audience-grid">
             <article id="for-smes" className="audience-panel compact-audience-panel section-anchor">
               <p className="eyebrow">For SMEs</p>
-              <h2>Turn verified invoices into funding opportunities.</h2>
-              <p>Submit documents, track verification, and follow funding and settlement.</p>
-              <Link href="/sme/register" className="arrow-link">Create an SME account <span aria-hidden="true">→</span></Link>
+              <h2>Bring verified invoices to the marketplace.</h2>
+              <p>Upload documents, track verification, and follow listing and settlement.</p>
+              <Link href="/sme/invoices/new" className="arrow-link">Upload invoices <span aria-hidden="true">→</span></Link>
             </article>
             <article id="for-investors" className="audience-panel audience-panel-blue compact-audience-panel section-anchor">
               <p className="eyebrow eyebrow-light">For investors</p>
-              <h2>Access tokenized private credit with clearer data.</h2>
+              <h2>Access tokenized invoice assets with clearer data.</h2>
               <p>Review assets, risk signals, allocation rules, and portfolio status.</p>
               <Link href="/login" className="arrow-link arrow-link-light">Enter the marketplace <span aria-hidden="true">→</span></Link>
             </article>
@@ -133,7 +133,7 @@ export default function LandingSections() {
           <h2>Technology with a clear purpose.</h2>
           <p>More accessible working capital for the SMEs driving economic growth.</p>
           <div className="final-actions">
-            <Link href="/sme/register" className="blue-button">Create an SME account</Link>
+            <Link href="/sme/invoices/new" className="blue-button">Upload invoices</Link>
             <a href="mailto:bridgechainlimited@gmail.com" className="outline-button-dark">Contact the team</a>
           </div>
         </div>

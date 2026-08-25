@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BridgeChain | Blockchain and AI for invoice finance",
+  title: "BridgeChain | Tokenized invoice marketplace",
   description: "BridgeChain combines permissioned tokenization, automated compliance, AI agents, and rules-based allocation for construction receivables.",
 };
 

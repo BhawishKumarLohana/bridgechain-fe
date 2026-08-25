@@ -44,7 +44,7 @@ export default function SmeRegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-6 py-16">
+    <main className="auth-page flex min-h-screen items-center justify-center px-6 py-16">
       <div className="w-full max-w-lg">
         <div className="mb-8 flex justify-center">
           <Link href="/">
@@ -55,7 +55,7 @@ export default function SmeRegisterPage() {
         <div className="rounded-xl border border-surface-border bg-surface p-8 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.45)]">
           <h1 className="text-center text-2xl font-bold text-foreground">SME Registration</h1>
           <p className="mt-2 text-center text-sm text-muted">
-            Register your business to access working capital
+            Register your business to upload and manage invoices
           </p>
 
           {error && (

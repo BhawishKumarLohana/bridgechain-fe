@@ -7,14 +7,14 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Image src="/logo.png" alt="BridgeChain" width={566} height={394} />
-          <p>Inclusive SME finance through tokenization and intelligent infrastructure.</p>
+          <p>Inclusive SME growth through tokenization and intelligent infrastructure.</p>
         </div>
         <div className="footer-links">
           <div>
             <span>Explore</span>
             <a href="#why-bridgechain">Product</a>
             <a href="#tokenization">Tokenization</a>
-            <a href="#marketplace">Marketplace</a>
+            <Link href="/marketplace">Marketplace</Link>
             <a href="#technology">Technology</a>
           </div>
           <div>
@@ -26,7 +26,7 @@ export default function Footer() {
           <div>
             <span>Portal</span>
             <Link href="/login">Sign in</Link>
-            <Link href="/sme/register">Request funding</Link>
+            <Link href="/sme/invoices/new">Upload invoices</Link>
           </div>
         </div>
       </div>

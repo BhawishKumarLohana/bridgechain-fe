@@ -5,7 +5,7 @@ import InvoiceProcessDemo from "../../components/demo/InvoiceProcessDemo";
 
 export const metadata: Metadata = {
   title: "Invoice Lifecycle Demo | BridgeChain",
-  description: "Follow an illustrative invoice from SME submission through tokenization and investment.",
+  description: "Follow an illustrative invoice from SME submission through tokenization, listing, and investment.",
 };
 
 export default function MarketplaceDemoPage() {
@@ -15,7 +15,7 @@ export default function MarketplaceDemoPage() {
         <section className="demo-page-heading">
           <div>
             <p className="demo-kicker">Transaction lifecycle</p>
-            <h1>Invoice financing lifecycle.</h1>
+            <h1>Invoice tokenization lifecycle.</h1>
           </div>
           <div>
             <p>Follow the invoice through verification, tokenization, listing, and investment.</p>
