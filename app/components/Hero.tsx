@@ -26,14 +26,9 @@ export default function Hero() {
         <div className="hero-actions">
           <Link href="/sme/invoices/new" className="mint-button">Upload invoices</Link>
           <Link href="/marketplace" className="outline-button-light">
-            Browse marketplace <span aria-hidden="true">↘</span>
+            Browse marketplace
           </Link>
         </div>
-      </div>
-
-      <div className="hero-index" aria-hidden="true">
-        <span>01</span>
-        <span>BridgeChain</span>
       </div>
     </section>
   );
